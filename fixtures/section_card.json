@@ -1,0 +1,1 @@
+{"id": "panel/liss", "type": "section", "props": {"title": "LISS panel", "to": "/bff/page/panel?panel=liss", "image_url": "/images/logos/pools/liss_panel.png", "style": "card", "present": "sheet"}}

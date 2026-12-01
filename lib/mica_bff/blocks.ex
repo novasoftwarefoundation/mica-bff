@@ -31,12 +31,36 @@ defmodule MicaBff.Blocks do
   # Plain text: an optional title and an optional body. With `to` it is tappable:
   # the client shows a chevron and opens `to` on tap. With `count` it is a heading
   # with a number next to the title ("History 3"); `image_url` is an image beside
-  # it, such as a pool's logo.
+  # it, such as a pool's logo or an icon.
+  #
+  # `style` is its look: `plain` text on the page, a `card` (white and raised, such
+  # as a link to a panel), `tinted` (on the primary colour's light tint, such as a
+  # study to start) or `muted` (on grey, such as a finished study). `present` is how
+  # `to` opens when it is a BFF page: `push`ed onto the current page, or in a `sheet`
+  # over it. A `mailto:` or `tel:` link goes to the system's mail or phone app.
   defblock :section do
     field(:title, :string)
     field(:body, :string)
     field(:to, :string)
     field(:count, :integer)
+    field(:image_url, :string)
+    field(:style, {:enum, [:plain, :card, :tinted, :muted]}, fallback: :plain)
+    field(:present, {:enum, [:push, :sheet]}, fallback: :push)
+  end
+
+  # A picture, such as an illustration. `alt` describes it for a screen reader; a
+  # picture without one is decoration. A `hero` fills the width at the top of the
+  # page, behind the status bar; an `inline` one sits between the blocks.
+  defblock :image do
+    field(:image_url, :string, required: true)
+    field(:alt, :string)
+    field(:placement, {:enum, [:inline, :hero]}, fallback: :inline)
+  end
+
+  # The page's title, with `image_url` beside it, such as a panel's logo. A client
+  # shows it in its navigation bar.
+  defblock :page_title do
+    field(:title, :string, required: true)
     field(:image_url, :string)
   end
 

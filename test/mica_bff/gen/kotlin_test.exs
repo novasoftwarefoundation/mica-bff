@@ -137,6 +137,29 @@ defmodule MicaBff.Gen.KotlinTest do
         ~s|BFF.Section(title = "Marketplace", body = "Studies you can take part in right now.", count = 12L, imageUrl = "/images/logos/pool/panl_wide.png")|
       ),
       block(
+        "card",
+        fixture("section_card.json"),
+        ~s|BFF.Section(title = "LISS panel", to = "/bff/page/panel?panel=liss", imageUrl = "/images/logos/pools/liss_panel.png", style = BFF.Section.Style.CARD, present = BFF.Section.Present.SHEET)|
+      ),
+      block(
+        "unknown style and present",
+        %{
+          "type" => "section",
+          "props" => %{"title" => "A", "style" => "glossy", "present" => "popover"}
+        },
+        ~s|BFF.Section(title = "A", style = BFF.Section.Style.PLAIN, present = BFF.Section.Present.PUSH)|
+      ),
+      block(
+        "hero image",
+        fixture("image_hero.json"),
+        ~s|BFF.Image(imageUrl = "/images/home/hero.png", alt = "A bee flying over trees", placement = BFF.Image.Placement.HERO)|
+      ),
+      block(
+        "page title",
+        fixture("page_title.json"),
+        ~s|BFF.PageTitle(title = "LISS panel", imageUrl = "/images/logos/pools/liss_panel.png")|
+      ),
+      block(
         "section begin",
         fixture("section_begin.json"),
         ~s|BFF.SectionBegin(background = "grey6", border = true)|
