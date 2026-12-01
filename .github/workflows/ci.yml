@@ -97,6 +97,10 @@ jobs:
           - repo: next-ios
             task: bff.gen.swift
             out: Next/BFF
+          - repo: next-android
+            task: bff.gen.kotlin
+            out: app/src/main/java/co/eyra/next/bff
+            args: --package co.eyra.next.bff
     steps:
       - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510
         id: app
@@ -120,7 +124,7 @@ jobs:
           ref: develop
           token: ${{ steps.app.outputs.token }}
           path: target
-      - run: mix ${{ matrix.task }} --out target/${{ matrix.out }}
+      - run: mix ${{ matrix.task }} --out target/${{ matrix.out }} ${{ matrix.args }}
       - name: Check that this commit is still the tip of main
         id: tip
         env:
