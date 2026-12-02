@@ -20,8 +20,8 @@ defmodule MicaBff.Pages do
     param(:query, :string)
   end
 
-  # A panel the user is a member of, named by `panel` (`liss`): its studies for the
-  # user, available and finished, and a link to its helpdesk.
+  # A panel the user is a member of, named by `panel`, a name the server chooses: its
+  # studies for the user, available and finished, and a link to its helpdesk.
   defpage :panel do
     param(:panel, :string)
   end

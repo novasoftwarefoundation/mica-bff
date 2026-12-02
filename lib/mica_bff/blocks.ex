@@ -3,11 +3,12 @@ defmodule MicaBff.Blocks do
   Every block the BFF can send and every client can render, part of the spec
   (`MicaBff.Spec`). On the wire a block is `{"type": "section", "props": {...}}`.
 
-  A destination (`to`) is a path (`/pool/1/marketplace`), as ADR 0001 says; an
-  image (`image_url`, `logo_url`) is a path or an absolute URL, such as a photo
-  from an image catalogue. Both are resolved against the app's base URL. The
+  A destination (`to`) is a path (`/pool/1/marketplace`), as ADR 0001 says, or a
+  `mailto:` or `tel:` link, which the client hands to the system; an image
+  (`image_url`, `logo_url`) is a path or an absolute URL, such as a photo from an
+  image catalogue. Paths and images are resolved against the app's base URL. The
   client's router decides what opens a destination (native page, BFF page or web
-  page) and how it is presented.
+  page) and how it is presented, except where a section's `present` asks for a sheet.
 
   A page stays a flat list, and every block on it has an `id` next to its type and
   props. Grouping is the page's markup beside the blocks, a list of regions
@@ -35,17 +36,19 @@ defmodule MicaBff.Blocks do
   #
   # `style` is its look: `plain` text on the page, a `card` (white and raised, such
   # as a link to a panel), `tinted` (on the primary colour's light tint, such as a
-  # study to start) or `muted` (on grey, such as a finished study). `present` is how
-  # `to` opens when it is a BFF page: `push`ed onto the current page, or in a `sheet`
-  # over it. A `mailto:` or `tel:` link goes to the system's mail or phone app.
+  # study to start) or `muted` (on grey, such as a finished study). A muted section
+  # has no `to`: the server leaves it out, so whether a section opens anything
+  # depends on `to` alone. `present` is how `to` opens when it is a BFF page:
+  # `push`ed onto the current page, or in a `sheet` over it. A `mailto:` or `tel:`
+  # link goes to the system's mail or phone app.
   defblock :section do
     field(:title, :string)
     field(:body, :string)
     field(:to, :string)
     field(:count, :integer)
     field(:image_url, :string)
-    field(:style, {:enum, [:plain, :card, :tinted, :muted]}, fallback: :plain)
-    field(:present, {:enum, [:push, :sheet]}, fallback: :push)
+    field(:style, {:enum, [:plain, :card, :tinted, :muted]}, fallback: :plain, since: "0.3.0")
+    field(:present, {:enum, [:push, :sheet]}, fallback: :push, since: "0.3.0")
   end
 
   # A picture, such as an illustration. `alt` describes it for a screen reader; a
